@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102a28">
+  <meta name="theme-color" content="#14252a">
   <meta name="description" content="Levi Schulkins provides office-based technical surveying, outsourced survey management and practice improvement for survey firms and civil project teams.">
   <title>Levi Schulkins | Surveying &amp; Consulting</title>
   <link rel="stylesheet" href="styles.css">
@@ -13,7 +13,7 @@
   <header class="header">
     <div class="wrap bar">
       <a class="brand" href="./"><span class="mark" aria-hidden="true">LS</span><span>Levi Schulkins<small>Surveying &amp; Consulting</small></span></a>
-      <nav aria-label="Main navigation"><a href="#services">Services</a><a href="#engagements">Engagements</a><a href="#about">About</a><a class="nav-contact" href="#contact">Get in touch</a></nav>
+      <nav aria-label="Main navigation"><a href="#services">Services</a><a href="#engagements">Engagements</a><a href="#about">About</a><a class="nav-contact" href="#contact">Project enquiry</a></nav>
     </div>
   </header>
   <main id="main">
@@ -23,11 +23,10 @@
           <p class="eyebrow">Independent · Office-based · Queensland</p>
           <h1>Senior surveying support <em>for your team.</em></h1>
           <p class="intro">Technical delivery, survey management and better office workflows for survey practices and civil project teams.</p>
-          <a class="button primary" href="#contact">Discuss your workload</a>
+          <div class="hero-actions"><a class="button primary" href="#contact">Send a project enquiry</a><a href="#services">Explore services</a></div>
         </div>
         <figure class="hero-figure">
           <img src="assets/survey.jpg" alt="Survey instrument overlooking a valley" width="980" height="580" fetchpriority="high">
-          <figcaption>Field experience. Office-based delivery.</figcaption>
         </figure>
       </div>
       <div class="wrap credentials"><span>Queensland Registered Surveyor</span><span>Consulting Endorsement</span><span>Over a decade of experience</span></div>
@@ -70,9 +69,26 @@
       </div>
     </section>
     <section class="section contact" id="contact">
-      <div class="wrap split">
-        <div><p class="eyebrow">Contact</p><h2>Tell me what’s coming up.</h2><p>Send a short outline of the work, your timeframe and any deliverable requirements so we can discuss the scope and availability.</p></div>
-        <div class="channels"><a class="button primary" href="mailto:levischulkins@gmail.com?subject=Survey%20consulting%20enquiry">Email Levi</a><a href="mailto:levischulkins@gmail.com">levischulkins@gmail.com</a><a href="tel:+61406266586">0406 266 586</a></div>
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow">Project enquiries</p>
+          <h2>Tell me what’s coming up.</h2>
+          <p>Share what you need delivered and when. I’ll get back to you to discuss the scope and my availability.</p>
+          <div class="channels"><a href="mailto:levischulkins@gmail.com">levischulkins@gmail.com</a><a href="tel:+61406266586">0406 266 586</a></div>
+        </div>
+        <form class="enquiry-form" name="project-enquiry" method="POST" action="/enquiry-received/" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="form-title">
+          <input type="hidden" name="form-name" value="project-enquiry">
+          <p hidden><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <h3 id="form-title">Project enquiry</h3>
+          <div class="form-fields">
+            <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
+            <label>Email address<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+            <label>Company <span>(optional)</span><input name="company" autocomplete="organization" maxlength="160"></label>
+            <label>Timeframe<input name="timeframe" placeholder="e.g. Start in two weeks" maxlength="160" required></label>
+            <label class="full-field">Project scope<textarea name="scope" rows="5" placeholder="Outline the work and the deliverables you need." maxlength="5000" required></textarea></label>
+          </div>
+          <button class="button primary" type="submit">Send enquiry</button>
+        </form>
       </div>
     </section>
   </main>
